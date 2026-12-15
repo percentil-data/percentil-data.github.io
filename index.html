@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentil Data</title>
+<meta name="description" content="Percentil Data: análise de dados, painéis em Power BI e automação de planilhas. Dados que geram decisões.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0B1F3B;--azul:#2E6B9F;--claro:#A7C0DD;--bg:light-dark(#F8FAFC,#0A1628);--card:light-dark(#FFFFFF,#13233D);--ink:light-dark(#0B1F3B,#E8EEF6);--mute:light-dark(#475569,#A9B6C8);--line:light-dark(#DCE3EC,#243652);--acc:light-dark(#2E6B9F,#A7C0DD)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:12px}
+h3{font-size:22px;font-weight:700}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 32px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px solid #1d3354}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+header img{height:34px;width:auto}
+nav{display:flex;gap:22px;font:600 15px Montserrat,sans-serif}
+nav a{color:#DCE6F2;text-decoration:none;padding:10px 0}
+nav a:hover{color:#fff}
+nav .cta{background:var(--azul);color:#fff;padding:10px 16px;border-radius:8px}
+@media(max-width:760px){nav a:not(.cta){display:none}}
+</style>
+<header><div class="wrap">
+  <a href="#inicio" aria-label="Percentil Data, início"><img src="img/logo-escuro.png" alt="Percentil Data"></a>
+  <nav><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a class="cta" href="#contato">Fale com a gente</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--navy);color:#F8FAFC;padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.2vw,56px);font-weight:800}
+.hero p{color:#C9D6E6;font-size:18px;max-width:46ch;margin:18px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font:700 16px Montserrat,sans-serif;text-decoration:none;padding:14px 22px;border-radius:10px;min-height:44px}
+.btn.p{background:var(--claro);color:var(--navy)}.btn.s{border:1.5px solid #5d7ea6;color:#F8FAFC}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--claro);outline-offset:3px}
+.shot{border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.45);border:1px solid #2a4166;border-bottom:0;margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#1d3354;margin-top:56px;border-top:1px solid #1d3354}
+.nums div{background:var(--navy);padding:22px 20px}
+.nums b{display:block;font:800 clamp(26px,3.4vw,36px) Montserrat,sans-serif;color:var(--claro)}
+.nums span{color:#C9D6E6;font-size:15px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Dados que geram decisões.</h1>
+      <p>Painéis em Power BI, planilhas limpas e automação em Python para quem precisa de números confiáveis e não tem tempo de brigar com o Excel.</p>
+      <div class="btns"><a class="btn p" href="#portfolio">Ver o portfólio</a><a class="btn s" href="#contato">Pedir um orçamento</a></div>
+    </div>
+    <img class="shot" src="img/sinapi-visao-geral.webp" alt="Painel em Power BI com o custo do metro quadrado da construção no Rio de Janeiro, comparado ao Brasil">
+  </div>
+  <div class="wrap"><div class="nums">
+    <div><b>3 cases</b><span>publicados, com dados e método abertos</span></div>
+    <div><b>Power BI · Python · Excel</b><span>as ferramentas que sua equipe já usa</span></div>
+    <div><b>Escopo fechado</b><span>prazo e preço combinados antes de começar</span></div>
+  </div></div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.svc h3{margin:6px 0 10px}.svc p{margin:0 0 12px;color:var(--mute)}
+.svc ul{margin:0;padding-left:18px}.svc li{margin:4px 0}
+.ic{width:44px;height:44px;border-radius:10px;background:var(--acc);display:grid;place-items:center}
+.ic svg{width:24px;height:24px;stroke:light-dark(#fff,#0B1F3B);fill:none;stroke-width:2}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="servicos"><div class="wrap">
+  <h2>O que fazemos</h2>
+  <p class="lead">Três serviços, do arquivo bagunçado ao painel que a diretoria abre toda segunda-feira.</p>
+  <div class="svc">
+    <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/></svg></div>
+      <h3>Painéis e BI</h3><p>Indicadores do seu negócio num painel interativo, atualizado sem copiar e colar.</p>
+      <ul><li>Power BI ou Excel</li><li>Metas, custos, vendas, obras</li><li>Treinamento de quem vai usar</li></ul></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 15l2 2 4-4"/></svg></div>
+      <h3>Planilhas limpas e automação</h3><p>Abas diferentes, datas tortas e duplicatas viram uma base única, e o processo roda sozinho no mês seguinte.</p>
+      <ul><li>Python e Power Query</li><li>Log de cada correção</li><li>Pendências para conferência, nada no chute</li></ul></article>
+    <article><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11h6M11 8v6"/></svg></div>
+      <h3>Análises e relatórios</h3><p>Uma pergunta de negócio respondida com dados públicos ou seus, em linguagem de gestor.</p>
+      <ul><li>Dados do IBGE, Banco Central, SINAPI</li><li>Estatística aplicada</li><li>Relatório e apresentação</li></ul></article>
+  </div>
+</div></section>
+
+<style>
+#portfolio{background:light-dark(#EEF3F8,#0D1B31)}
+.case{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:center;padding:36px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0}
+.case.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.case.rev .media{order:2}
+.media{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:12px}
+.media img{flex:0 0 100%;scroll-snap-align:start;border-radius:12px;border:1px solid var(--line);background:#fff}
+.tag{font:700 14px Montserrat,sans-serif;color:var(--acc)}
+.case h3{font-size:clamp(24px,3vw,30px);margin:6px 0 12px}
+.case p{margin:0 0 14px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpis b{display:block;font:800 22px Montserrat,sans-serif;color:var(--acc)}
+.kpis span{font-size:13px;color:var(--mute);line-height:1.35;display:block}
+.dots{display:flex;gap:8px;margin-top:10px}
+.dots button{font:600 14px "Open Sans",sans-serif;padding:10px 14px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.dots button:focus-visible{outline:3px solid var(--acc)}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.case,.case.rev{grid-template-columns:minmax(0,1fr)}.case.rev .media{order:0}}
+</style>
+<section id="portfolio"><div class="wrap">
+  <h2>Portfólio</h2>
+  <p class="lead">Projetos completos, do dado bruto à conclusão. Cada um mostra um serviço diferente.</p>
+
+  <div class="case">
+    <div><div class="media" id="m1">
+      <img src="img/sinapi-visao-geral.webp" alt="Página Visão geral do painel: custo do m² no RJ e no Brasil e composição entre mão de obra e materiais">
+      <img src="img/sinapi-rj-no-brasil.webp" alt="Página RJ no Brasil: ranking dos 27 estados por custo do m² e por alta em 12 meses">
+      <img src="img/sinapi-insumos.webp" alt="Página Insumos: os 15 materiais que mais subiram no RJ, busca e tabela de preços">
+    </div><div class="dots" data-for="m1"><button>Visão geral</button><button>RJ no Brasil</button><button>Insumos</button></div></div>
+    <div>
+      <span class="tag">Painel em Power BI · dados do SINAPI</span>
+      <h3>Quanto custa construir no Rio de Janeiro?</h3>
+      <p>Um painel de três páginas com o custo do m² mês a mês, a comparação com os 27 estados e os insumos que mais subiram, com busca por material.</p>
+      <div class="kpis">
+        <div><b>R$ 2.178,79</b><span>custo do m² no RJ em nov/2026</span></div>
+        <div><b>5º</b><span>estado mais caro para construir</span></div>
+        <div><b>+5,3%</b><span>em 12 meses, contra 6,8% no Brasil</span></div>
+      </div>
+      <p>Leitura: o RJ é caro, mas encareceu menos que quase todo o país. A pressão vem mais da mão de obra do que dos materiais.</p>
+    </div>
+  </div>
+
+  <div class="case rev">
+    <div><div class="media" id="m2"><img src="img/planilha-antes-depois.webp" alt="Antes e depois de nove lançamentos: datas, nomes, unidades e valores bagunçados viram uma base padronizada"></div></div>
+    <div>
+      <span class="tag">Automação em Python + Excel</span>
+      <h3>A soma que não fechava</h3>
+      <p>A planilha de compras de três obras somava R$ 1,31 milhão. O gasto real era R$ 2,89 milhões: 719 valores estavam gravados como texto, e o Excel os ignorava.</p>
+      <div class="kpis">
+        <div><b>1.127</b><span>itens numa base única e rastreável</span></div>
+        <div><b>43</b><span>lançamentos duplicados retirados</span></div>
+        <div><b>29</b><span>valores suspeitos enviados à conferência</span></div>
+      </div>
+      <p>O script refaz tudo em cerca de 1,5 segundo, e cada correção fica registrada.</p>
+      <p class="note">Dados fictícios, criados para demonstração.</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div><div class="media" id="m3">
+      <img src="img/credito-sul-fluminense.webp" alt="Variação real por habitante de crédito, financiamento imobiliário, poupança e depósitos a prazo em 12 municípios do Sul Fluminense">
+      <img src="img/credito-miguel-pereira.webp" alt="Série anual de Miguel Pereira comparada à mediana da região">
+    </div><div class="dots" data-for="m3"><button>12 municípios</button><button>Miguel Pereira</button></div></div>
+    <div>
+      <span class="tag">Análise exploratória · dados do Banco Central e IBGE</span>
+      <h3>Para onde foi o dinheiro em Miguel Pereira?</h3>
+      <p>Dez anos de dados bancários de 12 municípios, por habitante e corrigidos pela inflação, para entender como mudou o perfil financeiro da cidade.</p>
+      <div class="kpis">
+        <div><b>+31%</b><span>financiamento imobiliário (região: +11%)</span></div>
+        <div><b>+130%</b><span>depósitos a prazo (região: +108%)</span></div>
+        <div><b>−40%</b><span>crédito exceto imobiliário (região: −24%)</span></div>
+      </div>
+      <p>Leitura: menos crédito comum e mais imóveis e aplicações, perfil de cidade cada vez mais procurada para morar.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{border-top:3px solid var(--acc);padding-top:14px}
+.steps b{font:700 18px Montserrat,sans-serif;display:block;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="como"><div class="wrap">
+  <h2>Como funciona</h2>
+  <p class="lead">Projetos curtos, com escopo fechado e entrega que sua equipe consegue manter.</p>
+  <div class="steps">
+    <div><b>Conversa inicial</b><p>Gratuita, online, 30 minutos. Você mostra o arquivo e a dor; saímos com o problema definido.</p></div>
+    <div><b>Proposta</b><p>Escopo, prazo e preço fechados por escrito, antes de começar.</p></div>
+    <div><b>Entrega</b><p>Painel, base ou relatório, com explicação de como usar e atualizar.</p></div>
+    <div><b>Suporte</b><p>Ajustes combinados após a entrega, ou acompanhamento mensal.</p></div>
+  </div>
+</div></section>
+
+<style>
+#sobre{background:var(--navy);color:#F8FAFC}
+#sobre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+#sobre p{color:#C9D6E6;margin:0 0 14px}
+#sobre ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+#sobre li{background:#13294a;border:1px solid #24406a;border-radius:10px;padding:14px 16px}
+#sobre li b{color:var(--claro);font-family:Montserrat,sans-serif}
+@media(max-width:860px){#sobre .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="sobre"><div class="wrap">
+  <div>
+    <h2>Sobre</h2>
+    <p>A Percentil Data é tocada por Magno Neves dos Santos, engenheiro civil que trabalha com dados no dia a dia: de laudos e fiscalização de obras a pesquisa em monitoramento estrutural.</p>
+    <p>O nome vem da estatística: o percentil mostra onde um número está em relação aos outros. É o que fazemos com os dados do seu negócio.</p>
+  </div>
+  <ul>
+    <li><b>Engenharia Civil</b> · Universidade de Vassouras · CREA-RJ</li>
+    <li><b>Especialização em Análise de Dados</b> · UFRRJ</li>
+    <li><b>Mestrado em Engenharia Civil</b> (em andamento) · UFJF</li>
+    <li><b>Ferramentas</b> · Power BI, Python, R e Excel</li>
+  </ul>
+</div></section>
+
+<style>
+#contato{text-align:center}
+#contato .lead{margin-inline:auto}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.links a{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<section id="contato"><div class="wrap">
+  <h2>Sua planilha está assim?</h2>
+  <p class="lead">Mande uma mensagem com o que você precisa. A primeira conversa é gratuita e sem compromisso.</p>
+  <div class="links">
+    <a class="btn" href="https://www.instagram.com/percentildata/">Instagram · @percentildata</a>
+    <a class="btn" href="https://www.linkedin.com/company/percentildata/">LinkedIn · Percentil Data</a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Percentil Data · Dados que geram decisões.</span><span>@percentildata</span></div></footer>
+
+<script>
+{
+  for (const d of document.querySelectorAll('.dots')) {
+    const m = document.getElementById(d.dataset.for);
+    const imgs = m.querySelectorAll('img');
+    d.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => m.scrollTo({left: imgs[i].offsetLeft - m.offsetLeft, behavior: 'smooth'})));
+  }
+}
+</script>
+</body>
+</html>
